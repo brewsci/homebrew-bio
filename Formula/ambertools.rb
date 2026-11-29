@@ -9,6 +9,15 @@ class Ambertools < Formula
   sha256 "5d46eef3c2bb7d5bf9e8c0c38add34406ea67e3f0e4097ac9d11d8a544538c9c"
   license all_of: ["BSD-3-Clause", "GPL-3.0-or-later", "LGPL-3.0-or-later", "MIT"]
 
+  bottle do
+    root_url "https://ghcr.io/v2/brewsci/bio"
+    rebuild 1
+    manifest_sha256 "d6e24b63419c7b8573d2d0745b22b9f675d8f8b9b4fb7b60ee32f09143519fa2"
+    sha256 cellar: :any, arm64_golden_gate: "1bc242c9dfb84d0317f48ee759217c3c1893cc72f2eddff6c3d588bca84a86db"
+    sha256 cellar: :any, arm64_tahoe:       "2458fbded7bca4e1bf8b313105df2d111718d4d23c4a318895904a4a9546de00"
+    sha256 cellar: :any, arm64_sequoia:     "72b32ad6e437b165ba14d46907ae44086b5b8e50700c9732af30caf86e977038"
+  end
+
   depends_on "cmake" => :build
   depends_on "rust" => :build # for rpds-py
   depends_on "arpack"
