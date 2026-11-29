@@ -1,8 +1,8 @@
 class Coot < Formula
   desc "Crystallographic Object-Oriented Toolkit"
   homepage "https://www2.mrc-lmb.cam.ac.uk/personal/pemsley/coot/"
-  url "https://github.com/pemsley/coot/archive/refs/tags/Release-1.3.4.tar.gz"
-  sha256 "317eb59b759134018d3123414e5c87e6a8883386e3c898838cad94154492faaf"
+  url "https://github.com/pemsley/coot/archive/refs/tags/Release-1.3.5.tar.gz"
+  sha256 "9f9289b0d39ee4e5bcc52b1b362eb5de8b0e5fd476ae4cfc03f24fd59ce84f2a"
   license any_of: ["GPL-3.0-only", "LGPL-3.0-only", "GPL-2.0-or-later"]
   head "https://github.com/pemsley/coot.git", branch: "main"
 
