@@ -9,13 +9,6 @@ class Ambertools < Formula
   sha256 "5d46eef3c2bb7d5bf9e8c0c38add34406ea67e3f0e4097ac9d11d8a544538c9c"
   license all_of: ["BSD-3-Clause", "GPL-3.0-or-later", "LGPL-3.0-or-later", "MIT"]
 
-  bottle do
-    root_url "https://ghcr.io/v2/brewsci/bio"
-    sha256 arm64_tahoe:   "e5c7020d2e92490d7674cac40a0f29cb1aae68762901ee04221d9dd85e46d0c2"
-    sha256 arm64_sequoia: "0c3bb31c8745823c4dbf0edd0a0a944befabbd521ea8f956d68a7e2e390c9741"
-    sha256 arm64_sonoma:  "2ef8b7d44e6425cbe58a8333f8a5582721e844922016bde48a082a38a3c7cd30"
-  end
-
   depends_on "cmake" => :build
   depends_on "rust" => :build # for rpds-py
   depends_on "arpack"
@@ -100,16 +93,22 @@ class Ambertools < Formula
     # resource("rpds-py").stage do
     #   system python, "-m", "pip", "install", *std_pip_args(prefix: false, build_isolation: true), "."
     # end
-    # numba's PyPI wheels bake in a CI-only rpath (/Users/runner/...) for
-    # libomp, which `brew linkage --strict` flags as a missing rpath. Repoint
-    # it to Homebrew's libomp so @rpath/libomp.dylib resolves, then ad-hoc
-    # re-sign each touched file (install_name_tool invalidates the signature).
+    # numba's PyPI wheels link omppool to @rpath/libomp.dylib with either a
+    # CI-only rpath (/Users/runner/...) or no rpath at all, which
+    # `brew linkage --strict` flags as a missing rpath. Point it to Homebrew's
+    # libomp so @rpath/libomp.dylib resolves, then ad-hoc re-sign each touched
+    # file (install_name_tool invalidates the signature).
     bad_rpath = "/Users/runner/miniconda3/envs/test/lib"
     libomp_lib = formula_opt_lib("libomp").to_s
     Dir.glob(libexec/"lib/python3.12/site-packages/numba/**/*.so").each do |so|
-      next unless MachO.open(so).rpaths.include?(bad_rpath)
+      macho = MachO.open(so)
+      next unless macho.linked_dylibs.include?("@rpath/libomp.dylib")
 
-      MachO::Tools.change_rpath(so, bad_rpath, libomp_lib)
+      if macho.rpaths.include?(bad_rpath)
+        MachO::Tools.change_rpath(so, bad_rpath, libomp_lib)
+      else
+        MachO::Tools.add_rpath(so, libomp_lib)
+      end
       system "codesign", "--force", "--sign", "-", so
     end
     system python3, "update_amber", "--update"
