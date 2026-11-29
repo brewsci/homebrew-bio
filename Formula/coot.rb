@@ -13,10 +13,11 @@ class Coot < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/brewsci/bio"
-    sha256 arm64_golden_gate: "e6f573e52e7626e2c4277a106f42fe22f2904107facd27774cf68992aa1eca11"
-    sha256 arm64_tahoe:       "311ec122a36572516679029121d20b9acf5d6efe96c87d509ec8db6a3087530a"
-    sha256 arm64_sequoia:     "9be3cfc1827dc1c784d17c4ff9700ed98696377b0d340b924d79fbe3c048dc56"
-    sha256 x86_64_linux:      "6800e561c6c9bd7ab7c1341b6f3c915f28ee431e2c3b6ab8653aa235a54ca10c"
+    manifest_sha256 "3c452e85603efcf0df90122a8af1abd2fffc144ecfa958381a7bc22de3d59766"
+    sha256 arm64_golden_gate: "385171268d2314e79b49d04e35c4abae80a8515221df2523f3edc74b7b6ab280"
+    sha256 arm64_tahoe:       "1834c5dbfb01bdf7f0f1aa5f8ad63e8b50bd97c3194c19f0603bac04439d8ed6"
+    sha256 arm64_sequoia:     "8b5d4f56002dd2f2d38fa72b97be5a7f10e6c212090b243cb780532fe9de872e"
+    sha256 x86_64_linux:      "072c1de3a44b150f376679fbfefeb28cafdbbc240d416a17e220e9d20b6ae8f3"
   end
 
   depends_on "autoconf" => :build
