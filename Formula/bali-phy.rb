@@ -34,6 +34,7 @@ class BaliPhy < Formula
   depends_on "cairo"
   depends_on "fmt"
   depends_on "gcc" unless OS.mac? # for C++23
+  depends_on "jemalloc"
   depends_on "utf8proc"
   depends_on "xxhash"
   depends_on "zstd"
@@ -59,7 +60,7 @@ class BaliPhy < Formula
 
     flags = %w[install -C build]
     system "meson", "setup", "build", "--prefix=#{prefix}", "--buildtype=release", "-Db_ndebug=true",
-           "--wrap-mode=nodownload"
+           "--wrap-mode=nodownload", "-Dallocator=jemalloc"
     system "meson", *flags
   end
 
