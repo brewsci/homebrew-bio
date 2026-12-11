@@ -4,8 +4,8 @@ class BaliPhy < Formula
   desc "Bayesian co-estimation of phylogenies and multiple alignments"
   homepage "https://www.bali-phy.org/"
   url "https://github.com/bredelings/BAli-Phy.git",
-    tag:      "4.3",
-    revision: "80b0402eed0157f31ecb57e0efc34c03ed83050c"
+    tag:      "4.4",
+    revision: "665b3a6c9da39acbc6164b011e34bce9899bb467"
   license "GPL-2.0-or-later"
   head "https://github.com/bredelings/BAli-Phy.git", branch: "master"
 
@@ -29,7 +29,6 @@ class BaliPhy < Formula
   depends_on "ninja" => :build
   depends_on "pandoc" => :build
   depends_on "pkg-config" => :build
-  depends_on "range-v3" => :build
 
   depends_on "boost"
   depends_on "cairo"
@@ -49,7 +48,7 @@ class BaliPhy < Formula
   end
 
   fails_with :gcc do
-    version "12"
+    version "13"
     cause "Requires C++23 support"
   end
 
