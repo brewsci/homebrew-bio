@@ -3,11 +3,21 @@ class BaliPhy < Formula
   # cite Redelings_2021: "https://doi.org/10.1093/bioinformatics/btab129"
   desc "Bayesian co-estimation of phylogenies and multiple alignments"
   homepage "https://www.bali-phy.org/"
-  url "https://github.com/bredelings/BAli-Phy.git",
-    tag:      "4.3",
-    revision: "80b0402eed0157f31ecb57e0efc34c03ed83050c"
   license "GPL-2.0-or-later"
   head "https://github.com/bredelings/BAli-Phy.git", branch: "master"
+
+  stable do
+    url "https://github.com/bredelings/BAli-Phy.git",
+      tag:      "4.4",
+      revision: "665b3a6c9da39acbc6164b011e34bce9899bb467"
+
+    # macOS 15's libc++ lacks floating-point std::from_chars for the round-trip test.
+    # Remove when the release includes https://github.com/bredelings/BAli-Phy/pull/42.
+    patch do
+      url "https://github.com/bredelings/BAli-Phy/commit/3070bfbf2363b5e07e065153aba1a6471686e033.patch?full_index=1"
+      sha256 "8452c7672002c21ecb380164e7965910e3696fbaf1c634b839636f486b82c9cd"
+    end
+  end
 
   livecheck do
     url :stable
@@ -29,12 +39,12 @@ class BaliPhy < Formula
   depends_on "ninja" => :build
   depends_on "pandoc" => :build
   depends_on "pkg-config" => :build
-  depends_on "range-v3" => :build
 
   depends_on "boost"
   depends_on "cairo"
   depends_on "fmt"
   depends_on "gcc" unless OS.mac? # for C++23
+  depends_on "jemalloc"
   depends_on "utf8proc"
   depends_on "xxhash"
   depends_on "zstd"
@@ -49,7 +59,7 @@ class BaliPhy < Formula
   end
 
   fails_with :gcc do
-    version "12"
+    version "13"
     cause "Requires C++23 support"
   end
 
@@ -60,7 +70,7 @@ class BaliPhy < Formula
 
     flags = %w[install -C build]
     system "meson", "setup", "build", "--prefix=#{prefix}", "--buildtype=release", "-Db_ndebug=true",
-           "--wrap-mode=nodownload"
+           "--wrap-mode=nodownload", "-Dallocator=jemalloc"
     system "meson", *flags
   end
 
