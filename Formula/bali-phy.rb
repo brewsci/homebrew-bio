@@ -26,9 +26,11 @@ class BaliPhy < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/brewsci/bio"
-    sha256 cellar: :any, arm64_tahoe:   "06ec1449c233d9e8df858bdaaf972c9b31efffc802847c9b1d12016746cd6826"
-    sha256 cellar: :any, arm64_sequoia: "29a22a78e2ca5b65aac5e06c465d0af37238369a0c85096f1e3b4e52318edb31"
-    sha256 cellar: :any, x86_64_linux:  "ddfd24cd20e5d6a318dbf870f008cfe0bdb65bc33c2d33998c54a47a18918af9"
+    manifest_sha256 "da5a2a69fe27392aa666acde9d8029e9063878935744ffc9e72f72f82edbd6d2"
+    sha256 cellar: :any, arm64_golden_gate: "4702020764c5cf2189fb88f83071b8c8cbe127ae747450efbd25eaead764da0d"
+    sha256 cellar: :any, arm64_tahoe:       "ef99481cac5390056f12c7a160383cff11731ead3b0c8ec5d97f56135dc3afc7"
+    sha256 cellar: :any, arm64_sequoia:     "d1eeccf8c2600560151373ea2c66399490c2eb0fd488332284b6a50b5b03ff61"
+    sha256 cellar: :any, x86_64_linux:      "576721a97ee9811e9449ee6ed42c2949bb243a95303b0bc25b5974b54303d22d"
   end
 
   depends_on "cereal" => :build
