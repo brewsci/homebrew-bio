@@ -3,8 +3,8 @@ class Patinae < Formula
 
   desc "Fast, programmable molecular viewer for research, scripting, and the web"
   homepage "https://github.com/zmactep/patinae"
-  url "https://github.com/zmactep/patinae/archive/refs/tags/v0.5.4.tar.gz"
-  sha256 "42c023a4428dfab8d0b3f8c1cd046954f25ec75bcbfd7596655621b63f78e094"
+  url "https://github.com/zmactep/patinae/archive/refs/tags/v0.5.5.tar.gz"
+  sha256 "f5cb6e51846f3c9addda0b40e438dd4419ed9f3917236490c0d0d257901d9f87"
   license "BSD-3-Clause"
   head "https://github.com/zmactep/patinae.git", branch: "main"
 
