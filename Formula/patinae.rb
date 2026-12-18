@@ -3,8 +3,8 @@ class Patinae < Formula
 
   desc "Fast, programmable molecular viewer for research, scripting, and the web"
   homepage "https://github.com/zmactep/patinae"
-  url "https://github.com/zmactep/patinae/archive/refs/tags/v0.5.4.tar.gz"
-  sha256 "42c023a4428dfab8d0b3f8c1cd046954f25ec75bcbfd7596655621b63f78e094"
+  url "https://github.com/zmactep/patinae/archive/refs/tags/v0.5.5.tar.gz"
+  sha256 "f5cb6e51846f3c9addda0b40e438dd4419ed9f3917236490c0d0d257901d9f87"
   license "BSD-3-Clause"
   head "https://github.com/zmactep/patinae.git", branch: "main"
 
@@ -15,10 +15,10 @@ class Patinae < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/brewsci/bio"
-    manifest_sha256 "a0f54a3f97b4abeb431ce4f5e9ae362536ebe123df2fe28fd03b03b43ddbdf2e"
-    sha256 cellar: :any, arm64_golden_gate: "2a3ea7b417ef64a17f541aeb3e964c276f83c900719b42ad710dc2475ae36457"
-    sha256 cellar: :any, arm64_tahoe:       "1e7974462fea43a35b5e3bc01fda4838d6ae4f8781890e24c8c733e836023f60"
-    sha256 cellar: :any, arm64_sequoia:     "f9f7ecfc7e6f3d35cab19405e9018cc8ddeaa895c9bd412f80a48e662dd4f218"
+    manifest_sha256 "469da39f3d85c08b1c08e9241f33237fa662bcf18d6f213473ddd7d40a41efa2"
+    sha256 cellar: :any, arm64_golden_gate: "066b91e29d504ad1726d00e497677779695bc1a631bb2402f81fbee99977c4fa"
+    sha256 cellar: :any, arm64_tahoe:       "8f7f62b73d7bba1f37e17f3804f2770b1bec85ac5b1f6ae1cb4ca54b8ba09918"
+    sha256 cellar: :any, arm64_sequoia:     "5abc04946c0c81d54e28a3231a81b5a691e5c88e223aa771d302a753a545e831"
   end
 
   depends_on "maturin" => :build
